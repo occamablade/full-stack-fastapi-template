@@ -1,4 +1,5 @@
 import os
+from dataclasses import dataclass, field
 from uuid import uuid4
 
 import pytest
@@ -11,6 +12,15 @@ from qa.clients.items import ItemsClient
 
 logger = logging.getLogger(__name__)
 load_dotenv()
+
+@dataclass
+class AuthenticatedUser:
+    
+    run_id: str
+    headers: dict[str, str] = field(repr=False)
+    email: str
+    password: str = field(repr=False)
+    name: str
 
 @pytest.fixture
 def authenticated_user():
@@ -47,7 +57,7 @@ def authenticated_user():
     headers = {"Authorization": f"Bearer {token}"}
     
     try:
-        yield run_id, headers, email, password, name
+        yield AuthenticatedUser(run_id, headers, email, password, name)
     finally:
         logger.info(f"Delete user: {email}")
         response = requests.delete(
@@ -61,7 +71,7 @@ def authenticated_user():
 
 @pytest.fixture
 def items_client(authenticated_user):
-    run_id, headers, _, _, _ = authenticated_user
+    headers = authenticated_user.headers
     client = ItemsClient(os.environ['BASE_URL'], headers)
     return client
     

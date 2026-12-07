@@ -36,7 +36,10 @@ def test_new_user_can_register_and_log_in(page: Page, new_ui_user):
 def test_user_can_see_item_created_via_api(authenticated_user, items_client,
                                            page: Page):
     
-    run_id, headers, email, password, name = authenticated_user
+    run_id = authenticated_user.run_id
+    email = authenticated_user.email
+    password = authenticated_user.password
+    name = authenticated_user.name
     
     item_data = {
         "title": f"QA item {run_id}",
@@ -53,5 +56,4 @@ def test_user_can_see_item_created_via_api(authenticated_user, items_client,
     expect(greeting).to_be_visible()
     
     page.get_by_role("link", name="Items", exact=True).click()
-    expect(page.get_by_text(item_data["title"], exact=True)).to_be_visible()
     expect(page.get_by_text(item_data["title"], exact=True)).to_be_visible()
