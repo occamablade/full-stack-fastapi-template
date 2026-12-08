@@ -65,6 +65,16 @@ export QA_UI_PASSWORD="UiPassword123"
 
 The pytest configuration in `qa/pytest.ini` enables live HTTP logs. No IDE-specific setup is required.
 
+### Run API tests in Docker
+
+Start the application as described above, then run this from the repository root:
+
+```sh
+docker compose -f compose.yml -f compose.override.yml -f compose.qa.yml run --build --rm qa-api
+```
+
+CI examples: [API tests](https://github.com/occamablade/full-stack-fastapi-template/actions/runs/48123138987) · [UI tests](https://github.com/occamablade/full-stack-fastapi-template/actions/runs/48124084089)
+
 ### 3. Stop the application
 
 ```sh
