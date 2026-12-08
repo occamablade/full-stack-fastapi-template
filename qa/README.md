@@ -34,27 +34,33 @@ Use the example values below only for the local test environment. `QA_MAIL` is a
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r qa/requirements.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
 
 $env:BASE_URL = "http://localhost:8000/api/v1"
 $env:QA_MAIL = "qa@example.com"
 $env:QA_PASSWORD = "LocalTestOnly123"
+$env:QA_UI_NAME = "UiName"
+$env:QA_UI_PASSWORD = "UiPassword123"
 
-python -m pytest qa -v --ignore=qa/tests/ui
-python -m pytest qa/tests/ui -v
+.\.venv\Scripts\python.exe -m pytest qa -v --ignore=qa/tests/ui
+.\.venv\Scripts\python.exe -m pytest qa/tests/ui -v
 ```
 
 **Linux or macOS (Bash/Zsh)**
 
 ```bash
 python3.11 -m venv .venv
-.venv/bin/python -m pip install -r qa/requirements.txt
+./.venv/bin/python -m pip install -r qa/requirements.txt
+./.venv/bin/python -m playwright install chromium
 
 export BASE_URL="http://localhost:8000/api/v1"
 export QA_MAIL="qa@example.com"
 export QA_PASSWORD="LocalTestOnly123"
+export QA_UI_NAME="UiName"
+export QA_UI_PASSWORD="UiPassword123"
 
-python -m pytest qa -v --ignore=qa/tests/ui
-python -m pytest qa/tests/ui -v
+./.venv/bin/python -m pytest qa -v --ignore=qa/tests/ui
+./.venv/bin/python -m pytest qa/tests/ui -v
 ```
 
 The pytest configuration in `qa/pytest.ini` enables live HTTP logs. No IDE-specific setup is required.
