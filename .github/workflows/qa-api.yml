@@ -26,16 +26,13 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install test dependencies
-        run: python -m pip install -r qa/requirements.txt
-
       - name: Initialize and start the test application
         run: |
           docker compose run --build --rm backend bash scripts/prestart.sh
           docker compose up -d --wait --wait-timeout 120 backend
 
       - name: Run QA tests
-        run: python -m pytest qa -v --ignore=qa/tests/ui
+        run: docker compose -f compose.yml -f compose.override.yml -f compose.qa.yml run --build --rm qa-api
 
       - name: Print Docker logs on failure
         if: failure()
