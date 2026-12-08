@@ -1,0 +1,9 @@
+services:
+  qa-api:
+    build:
+      context: .
+      dockerfile: qa/Dockerfile
+    environment:
+      BASE_URL: "http://backend:8000/api/v1"
+      QA_MAIL: "qa@example.com"
+      QA_PASSWORD: "LocalTestOnly123"
