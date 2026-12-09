@@ -28,4 +28,13 @@ class ItemPage:
     def save_edited_title(self, new_title: str) -> None:
         self.edit_dialog.get_by_placeholder("Title", exact=True).fill(new_title)
         self.edit_dialog.get_by_role("button", name="Save", exact=True).click()
+        
+    def open_delete_dialog(self, title: str) -> Locator:
+        self._open_item_menu(title)
+        self.page.get_by_role("menuitem", name="Delete Item", exact=True).click()
+        return self.page.get_by_role("dialog", name="Delete Item", exact=True)
     
+    def _open_item_menu(self, title: str):
+        title_cell = self.page.get_by_role("cell", name=title, exact=True)
+        row = self.page.get_by_role("row").filter(has=title_cell)
+        row.locator('button[aria-haspopup="menu"]').click()
