@@ -81,3 +81,30 @@ def test_create_item_accepts_title_at_length_limits(title_fields, items_client):
     )
     
     assert response.json()["title"] == item_data["title"]
+
+def test_list_items_paginates_without_changing_total(items_client):
+    first_item = items_client.create_item({"title": "Блокнот"})
+    second_item = items_client.create_item({"title": "Ручка"})
+    assert first_item.status_code == 200, first_item.text
+    assert second_item.status_code == 200, second_item.text
+    expected_ids = {first_item.json()["id"], second_item.json()["id"]}
+
+    first_page = items_client.list_items(skip=0, limit=1)
+    second_page = items_client.list_items(skip=1, limit=1)
+    assert first_page.status_code == 200, first_page.text
+    assert second_page.status_code == 200, second_page.text
+
+    first = first_page.json()
+    second = second_page.json()
+    assert len(first["data"]) == len(second["data"]) == 1
+    assert first["count"] == second["count"] == 2
+
+    returned_ids = {first["data"][0]["id"], second["data"][0]["id"]}
+    assert returned_ids == expected_ids
+    
+    empty_page = items_client.list_items(skip=2, limit=1)
+    assert empty_page.status_code == 200, empty_page.text
+    
+    body = empty_page.json()
+    assert body["data"] == []
+    assert body["count"] == 2

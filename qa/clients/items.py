@@ -24,3 +24,12 @@ class ItemsClient:
             response.elapsed.total_seconds() * 1000,
         )
         return response
+    
+    def list_items(self, *, skip: int = 0, limit: int = 100):
+        return requests.get(
+            f"{self.base_url}/items/",
+            params={"skip": skip, "limit": limit},
+            headers=self.headers,
+            timeout=5,
+        )
+    

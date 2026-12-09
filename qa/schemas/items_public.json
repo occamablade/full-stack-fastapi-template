@@ -1,0 +1,21 @@
+{
+  "properties": {
+    "data": {
+      "items": {
+        "$ref": "#/$defs/ItemPublic"
+      },
+      "type": "array",
+      "title": "Data"
+    },
+    "count": {
+      "type": "integer",
+      "title": "Count"
+    }
+  },
+  "type": "object",
+  "required": [
+    "data",
+    "count"
+  ],
+  "title": "ItemsPublic"
+}
